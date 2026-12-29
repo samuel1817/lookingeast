@@ -1,1 +1,776 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LookingEast.eu – Independent research, consultancy and insights on Central-Eastern Europe.">
+  <title>LookingEast.eu | Consultancy & Research</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #14283f;
+      --blue: #294766;
+      --gold: #c4a46b;
+      --light: #f5f6f7;
+      --text: #263445;
+      --muted: #718096;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 7%;
+      transition: 0.3s ease;
+      color: white;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.97);
+      color: var(--navy);
+      box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+      padding-top: 13px;
+      padding-bottom: 13px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO SLIDESHOW */
+
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: white;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 1.2s ease, transform 6s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10,25,42,0.76),
+        rgba(10,25,42,0.30)
+      );
+    }
+
+    .slide-content {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 10%;
+      transform: translateY(-45%);
+      max-width: 850px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .slide.active .slide-content {
+      opacity: 1;
+    }
+
+    .slide-content h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 6vw, 76px);
+      line-height: 1.15;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .slide-content p {
+      font-size: 19px;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .gold-line {
+      width: 65px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .slide-dots {
+      position: absolute;
+      z-index: 5;
+      bottom: 45px;
+      left: 10%;
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot {
+      width: 32px;
+      height: 3px;
+      background: rgba(255,255,255,0.4);
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.active {
+      background: var(--gold);
+      width: 55px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 110px 10%;
+    }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 13px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      color: var(--navy);
+      font-size: clamp(34px, 4vw, 47px);
+      line-height: 1.2;
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .section-intro {
+      max-width: 850px;
+      color: #647184;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--white);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 55px;
+    }
+
+    .service-card {
+      background: var(--light);
+      padding: 35px;
+      border-radius: 5px;
+      border-top: 3px solid transparent;
+      transition: 0.3s ease;
+    }
+
+    .service-card:hover {
+      border-top-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(20,40,63,0.07);
+    }
+
+    .service-card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+
+    .service-card ul {
+      list-style: none;
+    }
+
+    .service-card li {
+      padding: 9px 0 9px 20px;
+      position: relative;
+      color: #596779;
+      font-size: 14px;
+      border-bottom: 1px solid #e6e9ec;
+    }
+
+    .service-card li:last-child {
+      border: none;
+    }
+
+    .service-card li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    /* PROFILE */
+
+    .profile {
+      background: var(--light);
+    }
+
+    .profile-content {
+      max-width: 900px;
+    }
+
+    .profile-content p {
+      margin-bottom: 18px;
+      color: #5d6b7b;
+    }
+
+    .profile-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--blue);
+      font-weight: 700;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 5px;
+    }
+
+    /* RESEARCH */
+
+    .research {
+      background: white;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      margin-top: 45px;
+    }
+
+    .research-column h3 {
+      font-family: "Playfair Display", serif;
+      color: var(--navy);
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .research-item {
+      display: block;
+      padding: 17px 0;
+      border-bottom: 1px solid #e8ebee;
+      color: #4c5c6e;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .research-item:hover {
+      color: var(--gold);
+      padding-left: 5px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--navy);
+      color: white;
+    }
+
+    .contact .section-title {
+      color: white;
+    }
+
+    .contact .section-label {
+      color: var(--gold);
+    }
+
+    .contact-details {
+      margin-top: 35px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+    }
+
+    .contact-details div {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-details span {
+      color: #aab8c7;
+      font-size: 13px;
+    }
+
+    .contact-details a {
+      font-size: 18px;
+      color: white;
+    }
+
+    .contact-details a:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #0e2033;
+      padding: 24px 10%;
+      color: #9aa9b9;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 800px) {
+      .navbar {
+        padding: 17px 6%;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        color: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 7%;
+        gap: 17px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .slide-content {
+        left: 7%;
+        right: 7%;
+      }
+
+      .slide-content p {
+        font-size: 16px;
+      }
+
+      .slide-dots {
+        left: 7%;
+      }
+
+      section {
+        padding: 75px 7%;
+      }
+
+      .service-grid,
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-details {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      footer {
+        padding: 24px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="#top" class="logo">Looking<span>East</span>.eu</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#profile">Profile & People</a></li>
+      <li><a href="#research">Previous Research</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="hero" id="top">
+
+      <div class="slide active"
+        style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2200&q=85')">
+        <div class="slide-content">
+          <div class="gold-line"></div>
+          <h1>Consultancy</h1>
+          <p>Economy &nbsp; · &nbsp; Business &nbsp; · &nbsp; Politics</p>
+        </div>
+      </div>
+
+      <div class="slide"
+        style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=2200&q=85')">
+        <div class="slide-content">
+          <div class="gold-line"></div>
+          <h1>Central-Eastern Europe and beyond...</h1>
+        </div>
+      </div>
+
+      <div class="slide"
+        style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=2200&q=85')">
+        <div class="slide-content">
+          <div class="gold-line"></div>
+          <h1>Data, Analyses, Insights</h1>
+        </div>
+      </div>
+
+      <div class="slide-dots">
+        <button class="dot active" aria-label="Slide 1"></button>
+        <button class="dot" aria-label="Slide 2"></button>
+        <button class="dot" aria-label="Slide 3"></button>
+      </div>
+    </div>
+
+    <section class="services" id="services">
+      <div class="section-label">What we do</div>
+      <h2 class="section-title">Services</h2>
+
+      <p class="section-intro">
+        Whether you are considering an investment, business partnership or
+        just have a casual interest in some Central-Eastern European country,
+        you will need unbiased information on its economy, business and
+        politics from a trustworthy source.
+      </p>
+
+      <p class="section-intro">
+        There are many competing sources of information on the region of
+        Central-Eastern Europe – we think we can stand out as a reliable
+        source. In order to help you satisfy your information needs, we hope
+        to provide objective tailor-made research and analyses.
+      </p>
+
+      <h2 class="section-title" style="font-size:30px;margin-top:55px">
+        More specifically, we can be helpful in:
+      </h2>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+          <h3>Macroeconomy</h3>
+          <ul>
+            <li>Conducting custom research on the macroeconomic, business and political landscape in Central-Eastern European countries</li>
+            <li>Preparing country-risk assessments on CEE countries</li>
+            <li>Designing presentations for C-suite executives on economic and business themes</li>
+            <li>Econometric calculations</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Sector / Company-level</h3>
+          <ul>
+            <li>Sector-level research and analyses</li>
+            <li>Preparing business plans for start-ups and other entrepreneurs</li>
+            <li>Corporate finance / equity valuation advisory</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Impact Assessments</h3>
+          <ul>
+            <li>Economic impact assessments of a project or investment</li>
+            <li>Regulatory impact assessments of a planned regulation</li>
+            <li>Social impact assessment of a program or initiative</li>
+            <li>Business impact assessments in a firm</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Clients</h3>
+          <ul>
+            <li>Besides CEE focus, researching also topics of wider than regional importance</li>
+            <li>Aiding academics in their research</li>
+            <li>Ready to receive subcontracted engagements from global consulting companies</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="profile" id="profile">
+      <div class="section-label">Who we are</div>
+      <h2 class="section-title">Profile & People</h2>
+
+      <div class="profile-content">
+        <p>
+          LookingEast.eu is an independent research undertaking established
+          with a vision to provide high-quality and unbiased information
+          and research on Central-Eastern Europe.
+        </p>
+
+        <p>
+          Its founder Vladimír Zlacký is a graduate of Harvard and Western
+          Ontario Universities and a former research head of domestic
+          branches of global financial institutions (UniCredit, Banca Intesa).
+        </p>
+
+        <p>
+          Previously, he also worked for the Slovak government and a Big4
+          consulting company (Ernst & Young Financial Advisory).
+        </p>
+
+        <p>
+          He can bring outside experts to work on contracted projects.
+        </p>
+
+        <a class="profile-link"
+          href="https://www.linkedin.com/in/vladimir-zlacky-a424426/"
+          target="_blank" rel="noopener">
+          Vladimir Zlacky’s LinkedIn profile →
+        </a>
+      </div>
+    </section>
+
+    <section class="research" id="research">
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title">Previous Research</h2>
+
+      <p class="section-intro">
+        Here is a sample of Vladimir Zlacky's previous research.
+      </p>
+
+      <div class="research-grid">
+
+        <div class="research-column">
+          <h3>Publications</h3>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2023/01/connection_05_2019_13.pdf"
+            target="_blank" rel="noopener">
+            AI and Slovakia: Labor cost to become less important,
+            Connection. American Chamber of Commerce, September 2019 →
+          </a>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2018/09/zlacky-harvard-paper.pdf"
+            target="_blank" rel="noopener">
+            Political Institutions and Pricing of Bonds on International
+            Markets, Focus on Transition 2/2002 →
+          </a>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2018/03/EQ-Biweekly-12-10-09.pdf"
+            target="_blank" rel="noopener">
+            EQ Research Biweekly Insight – 42 Week, October 12 2009 →
+          </a>
+
+          <div class="research-item">
+            Diamond in the Rough, with Gillian Edgeworth,
+            special report, UniCredit London, 2011
+          </div>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2017/12/Growth-Story.pdf"
+            target="_blank" rel="noopener">
+            Slovak Growth Story: All about Manufacturing,
+            special report UniCredit London, 2012 →
+          </a>
+        </div>
+
+        <div class="research-column">
+          <h3>Unpublished research</h3>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2024/10/PostComTransition.pdf"
+            target="_blank" rel="noopener">
+            Reforms in the Post-Communist World: Rolling-back and
+            rolling-in the State, paper, Harvard University, 2000 →
+          </a>
+
+          <a class="research-item"
+            href="https://lookingeast.eu/wp-content/uploads/2024/10/Kornai-Paper_edited.pdf"
+            target="_blank" rel="noopener">
+            Does Privatization lead to hardening of the budget
+            constraint?, paper Harvard University, 2001 →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Contact</h2>
+
+      <p>For general inquiries, please contact us:</p>
+
+      <div class="contact-details">
+        <div>
+          <span>Email</span>
+          <a href="mailto:info@lookingeast.eu">info@lookingeast.eu</a>
+        </div>
+
+        <div>
+          <span>Phone</span>
+          <a href="tel:+421915776410">+421 915 776 410</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> LookingEast.eu</span>
+    <span>Independent research & consultancy</span>
+  </footer>
+
+  <script>
+    // SLIDESHOW
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+
+      currentSlide = index;
+
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+    }
+
+    function startSlideshow() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        showSlide((currentSlide + 1) % slides.length);
+      }, 6000);
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        showSlide(index);
+        startSlideshow();
+      });
+    });
+
+    startSlideshow();
+
+    // NAVBAR SCROLL EFFECT
+    const navbar = document.getElementById("navbar");
+
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    // MOBILE MENU
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuToggle.textContent =
+        navLinks.classList.contains("open") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
