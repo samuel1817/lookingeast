@@ -295,6 +295,24 @@
       background: var(--light);
     }
 
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 55px;
+      align-items: start;
+      max-width: 1050px;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 5px;
+      box-shadow: 0 12px 30px rgba(20,40,63,0.12);
+    }
+
     .profile-content {
       max-width: 900px;
     }
@@ -406,6 +424,8 @@
       color: white;
     }
 
+    /* MOBILE */
+
     @media (max-width: 800px) {
       .navbar {
         padding: 17px 6%;
@@ -453,6 +473,15 @@
       .service-grid,
       .research-grid {
         grid-template-columns: 1fr;
+      }
+
+      .profile-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .profile-photo {
+        max-width: 260px;
       }
 
       .contact-details {
@@ -584,37 +613,48 @@
       </div>
     </section>
 
+    <!-- PROFILE & PEOPLE -->
     <section class="profile" id="profile">
       <div class="section-label">Who we are</div>
       <h2 class="section-title">Profile & People</h2>
 
-      <div class="profile-content">
-        <p>
-          LookingEast.eu is an independent research undertaking established
-          with a vision to provide high-quality and unbiased information
-          and research on Central-Eastern Europe.
-        </p>
+      <div class="profile-layout">
 
-        <p>
-          Its founder Vladimír Zlacký is a graduate of Harvard and Western
-          Ontario Universities and a former research head of domestic
-          branches of global financial institutions (UniCredit, Banca Intesa).
-        </p>
+        <img
+          src="VZ.webp"
+          alt="Vladimír Zlacký"
+          class="profile-photo"
+        >
 
-        <p>
-          Previously, he also worked for the Slovak government and a Big4
-          consulting company (Ernst & Young Financial Advisory).
-        </p>
+        <div class="profile-content">
+          <p>
+            LookingEast.eu is an independent research undertaking established
+            with a vision to provide high-quality and unbiased information
+            and research on Central-Eastern Europe.
+          </p>
 
-        <p>
-          He can bring outside experts to work on contracted projects.
-        </p>
+          <p>
+            Its founder Vladimír Zlacký is a graduate of Harvard and Western
+            Ontario Universities and a former research head of domestic
+            branches of global financial institutions (UniCredit, Banca Intesa).
+          </p>
 
-        <a class="profile-link"
-          href="https://www.linkedin.com/in/vladimir-zlacky-a424426/"
-          target="_blank" rel="noopener">
-          Vladimir Zlacky’s LinkedIn profile →
-        </a>
+          <p>
+            Previously, he also worked for the Slovak government and a Big4
+            consulting company (Ernst & Young Financial Advisory).
+          </p>
+
+          <p>
+            He can bring outside experts to work on contracted projects.
+          </p>
+
+          <a class="profile-link"
+            href="https://www.linkedin.com/in/vladimir-zlacky-a424426/"
+            target="_blank" rel="noopener">
+            Vladimir Zlacky's LinkedIn profile →
+          </a>
+        </div>
+
       </div>
     </section>
 
