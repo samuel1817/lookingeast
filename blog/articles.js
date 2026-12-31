@@ -1,5 +1,5 @@
 ```javascript
-const articles = [
+window.articles = [
   {
     title: "Can recent tax policy changes lead to reduction of investment activity?",
     date: "Mar 10, 2026",
