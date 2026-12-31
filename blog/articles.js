@@ -8,7 +8,7 @@ const articles = [
   {
     title: "CEE in 2026: Growth acceleration amid global risks",
     date: "10 January 2026",
-    description: "POPIS",
+    description: "Summary In 2026, the region of eleven Central and Eastern European countries that are members of the European Union, EU (11), with an economy totaling USD 2.5 trillion, is expected to accelerate its real economic growth to approximately 2.5% from 2.1% in 2025. The...",
     file: "posts/article-2.html"
   },
   {
