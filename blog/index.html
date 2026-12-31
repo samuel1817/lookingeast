@@ -1,234 +1,61 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog | LookingEast.eu</title>
-  <meta name="description" content="Insights and perspectives on Central-Eastern Europe, economy, business and politics.">
+<main class="content">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <div class="section-heading">
+    <h2>Blogy v slovenčine</h2>
+    <p>Články, komentáre a analýzy publikované v slovenských médiách.</p>
+  </div>
 
-  <style>
-    :root {
-      --navy: #14283f;
-      --blue: #294766;
-      --gold: #c4a46b;
-      --light: #f5f6f7;
-      --text: #263547;
-      --muted: #6b7785;
-    }
+  <div class="articles-list">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <article class="article-card">
+      <div class="article-meta">FINANČNÉ NOVINY · 30. 6. 2026</div>
+      <h3>Horúčavy a ich vplyv na ekonomiku EÚ</h3>
+      <a href="https://financnenoviny.com/zlacky-horucavy-a-ich-vplyv-na-ekonomiku-eu/" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      color: var(--text);
-      background: white;
-      line-height: 1.7;
-    }
+    <article class="article-card">
+      <div class="article-meta">FINANČNÉ NOVINY · 25. 6. 2026</div>
+      <h3>Zmiešaný obraz konkurencieschopnosti Slovenska: Kedy sa dočkáme reforiem?</h3>
+      <a href="https://financnenoviny.com/zlacky-zmiesany-obraz-konkurencieschopnosti-slovenskej-ekonomiky-kedy-sa-dockame-reforiem/" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    <article class="article-card">
+      <div class="article-meta">TREND · 8. 1. 2026</div>
+      <h3>Stredná a východná Európa v roku 2026: Zrýchlenie rastu v čase rizík</h3>
+      <a href="https://www.trend.sk/nazory-a-komentare/stredna-a-vychodna-europa-v-roku-2026-zrychlenie-rastu-v-case-globalnych-rizik" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    nav {
-      height: 76px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      border-bottom: 1px solid #e9ebee;
-    }
+    <article class="article-card">
+      <div class="article-meta">TREND · 25. 10. 2024</div>
+      <h3>Inkluzívne inštitúcie ako základ prosperity</h3>
+      <a href="https://www.trend.sk/nazory-a-komentare/inkluzivne-institucie-ako-zaklad-prosperity-ich-budovanie-je-nikdy-nekoncia-uloha" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    .logo {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.5px;
-    }
+    <article class="article-card">
+      <div class="article-meta">DENNÍK N · 4. 11. 2019</div>
+      <h3>Cestovný ruch: Kto využije potenciál?</h3>
+      <a href="https://dennikn.sk/1640049/cestovny-ruch-na-slovensku-kto-vyuzije-potencial/" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    <article class="article-card">
+      <div class="article-meta">TÝŽDEŇ · 24. 8. 2018</div>
+      <h3>Mierne spomalenie a rituálna obeta Grécka</h3>
+      <a href="https://www.tyzden.sk/ekonomika/50107/mierne-spomalenie-a-ritualna-obeta-grecka/?ref=kat" target="_blank" rel="noopener noreferrer">
+        Otvoriť pôvodný článok →
+      </a>
+    </article>
 
-    .nav-links a {
-      transition: color .2s;
-    }
+  </div>
 
-    .nav-links a:hover,
-    .nav-links .active {
-      color: var(--gold);
-    }
-
-    .hero {
-      background: var(--navy);
-      color: white;
-      padding: 105px 8% 100px;
-    }
-
-    .hero-content {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 600;
-    }
-
-    h1 {
-      font-size: clamp(42px, 6vw, 64px);
-      line-height: 1.15;
-      margin-bottom: 22px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #d5dce5;
-      font-size: 17px;
-    }
-
-    .content {
-      max-width: 1120px;
-      margin: auto;
-      padding: 75px 30px 100px;
-    }
-
-    .section-heading {
-      margin-bottom: 35px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    .empty-state {
-      background: var(--light);
-      border-radius: 6px;
-      padding: 65px 25px;
-      text-align: center;
-    }
-
-    .empty-state h3 {
-      font-size: 25px;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-
-    .empty-state p {
-      color: var(--muted);
-    }
-
-    footer {
-      background: var(--navy);
-      color: #d5dce5;
-      padding: 28px 8%;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    @media (max-width: 700px) {
-      nav {
-        height: auto;
-        padding: 20px 6%;
-        align-items: flex-start;
-        gap: 15px;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        gap: 17px;
-        flex-wrap: wrap;
-      }
-
-      .hero {
-        padding: 80px 7%;
-      }
-
-      .content {
-        padding: 55px 20px 75px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <nav>
-    <a class="logo" href="../">
-  Looking<span style="color: #c4a46b;">East</span>.eu
-</a>
-
-    <div class="nav-links">
-      <a href="../">Home</a>
-      <a href="../#services">Services</a>
-      <a href="../#profile">Profile & People</a>
-      <a href="../#research">Previous Research</a>
-      <a href="./" class="active">Blog</a>
-      <a href="../#contact">Contact</a>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">LookingEast.eu</div>
-      <h1>Blog & Insights</h1>
-      <p>
-        Perspectives, analysis and commentary on Central-Eastern Europe,
-        economy, business and politics.
-      </p>
-    </div>
-  </header>
-
-  <main class="content">
-    <div class="section-heading">
-      <h2>Latest articles</h2>
-      <p>Research, ideas and perspectives from the region and beyond.</p>
-    </div>
-
-    <div class="empty-state">
-      <h3>Articles coming soon</h3>
-      <p>New articles and insights will be published here.</p>
-    </div>
-  </main>
-
-  <footer>
-    © <span id="year"></span> LookingEast.eu · Independent Research & Consultancy
-  </footer>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-
-</body>
-</html>
+</main>
