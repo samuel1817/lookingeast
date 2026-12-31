@@ -42,8 +42,6 @@
       text-decoration: none;
     }
 
-    /* NAVIGATION */
-
     header {
       width: 100%;
       background: var(--white);
@@ -87,8 +85,6 @@
       color: var(--gold);
     }
 
-    /* HERO */
-
     .hero {
       background: var(--navy);
       color: var(--white);
@@ -124,12 +120,20 @@
       font-size: 17px;
     }
 
-    /* CONTENT */
-
     .content {
       max-width: 1150px;
       margin: auto;
       padding: 85px 30px 100px;
+    }
+
+    .english-content {
+      background: var(--light);
+      padding: 85px 30px 100px;
+    }
+
+    .english-inner {
+      max-width: 1150px;
+      margin: auto;
     }
 
     .section-heading {
@@ -149,11 +153,17 @@
       font-size: 15px;
     }
 
-    /* ARTICLES */
+    .section-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
 
     .articles-list {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 22px;
     }
 
@@ -168,6 +178,10 @@
     .article-card:hover {
       border-bottom-color: var(--gold);
       transform: translateY(-3px);
+    }
+
+    .english-content .article-card {
+      background: var(--white);
     }
 
     .article-meta {
@@ -188,6 +202,12 @@
       margin-bottom: 18px;
     }
 
+    .article-description {
+      color: #697787;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
     .article-card a {
       color: var(--blue);
       font-size: 13px;
@@ -199,7 +219,12 @@
       color: var(--gold);
     }
 
-    /* FOOTER */
+    .empty-message {
+      color: #697787;
+      padding: 20px;
+      background: white;
+      border-radius: 5px;
+    }
 
     footer {
       background: var(--navy);
@@ -212,8 +237,6 @@
     footer span {
       color: var(--gold);
     }
-
-    /* MOBILE */
 
     @media (max-width: 700px) {
       nav {
@@ -231,7 +254,8 @@
         padding: 75px 22px;
       }
 
-      .content {
+      .content,
+      .english-content {
         padding: 60px 20px 75px;
       }
 
@@ -250,16 +274,16 @@
 
   <header>
     <nav>
-      <a class="logo" href="../">
+      <a class="logo" href="https://samuel1817.github.io/lookingeast/">
         Looking<span>East</span>.eu
       </a>
 
       <ul class="nav-links">
-        <li><a href="../">Home</a></li>
-        <li><a href="../#services">Services</a></li>
-        <li><a href="../#profile">Profile</a></li>
+        <li><a href="https://samuel1817.github.io/lookingeast/">Home</a></li>
+        <li><a href="https://samuel1817.github.io/lookingeast/#services">Services</a></li>
+        <li><a href="https://samuel1817.github.io/lookingeast/#profile">Profile</a></li>
         <li><a href="https://samuel1817.github.io/lookingeast/blog/">Blog</a></li>
-        <li><a href="../#contact">Contact</a></li>
+        <li><a href="https://samuel1817.github.io/lookingeast/#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -275,6 +299,8 @@
       </p>
     </div>
   </section>
+
+  <!-- SLOVAK ARTICLES -->
 
   <main class="content">
 
@@ -358,9 +384,71 @@
 
   </main>
 
+  <!-- ENGLISH ARTICLES -->
+
+  <section class="english-content" id="english-articles">
+
+    <div class="english-inner">
+
+      <div class="section-heading">
+        <div class="section-label">LOOKING EAST · ENGLISH</div>
+        <h2>Articles & Insights</h2>
+        <p>
+          English-language articles, opinions and analyses
+          on economics, business and Central and Eastern Europe.
+        </p>
+      </div>
+
+      <div class="articles-list" id="english-list">
+        <p class="empty-message">Loading articles...</p>
+      </div>
+
+    </div>
+
+  </section>
+
   <footer>
     © 2026 <span>LookingEast.eu</span> · All rights reserved.
   </footer>
+
+  <script src="articles.js"></script>
+
+  <script>
+    const list = document.getElementById("english-list");
+
+    if (typeof articles !== "undefined" && Array.isArray(articles)) {
+
+      list.innerHTML = "";
+
+      articles.forEach((article, index) => {
+
+        const card = document.createElement("article");
+        card.className = "article-card";
+
+        const meta = document.createElement("div");
+        meta.className = "article-meta";
+        meta.textContent = article.date || "";
+
+        const title = document.createElement("h3");
+        title.textContent = article.title || "Untitled article";
+
+        const description = document.createElement("p");
+        description.className = "article-description";
+        description.textContent = article.description || "";
+
+        const link = document.createElement("a");
+        link.href = "article.html?id=" + index;
+        link.textContent = "Read article →";
+
+        card.append(meta, title, description, link);
+        list.appendChild(card);
+
+      });
+
+    } else {
+      list.innerHTML = '<p class="empty-message">Articles could not be loaded.</p>';
+    }
+  </script>
 
 </body>
 </html>
