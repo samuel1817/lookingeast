@@ -2,7 +2,7 @@ const articles = [
   {
     title: "Can recent tax policy changes lead to reduction of investment activity?",
     date: "10 March 2026",
-    description: "Slovakia saw substantial changes in tax policies in 2025. What will be the effect of these changes on investment activity by the private sector?",
+    description: "Slovakia saw substantial changes in tax policies in 2025. What will be the effect of these changes on investment activity by the private sector? This blog suggests that a rise in VAT may reduce the expected return on investment of planned projects. Taking into account...",
     file: "posts/article-1.html"
   },
   {
