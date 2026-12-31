@@ -1,89 +1,135 @@
 
-<section id="english-articles" style="
-  background: #f5f6f7;
-  padding: 75px 8%;
-">
-  <div style="max-width: 1200px; margin: auto;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | LookingEast.eu</title>
 
-    <p style="
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: #14283f;
+      background: #f5f6f7;
+    }
+
+    header {
+      background: white;
+      padding: 22px 8%;
+      border-bottom: 1px solid #e7e9ec;
+    }
+
+    .logo {
+      color: #14283f;
+      font-size: 23px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo span { color: #c4a46b; }
+
+    main {
+      max-width: 850px;
+      margin: 65px auto;
+      padding: 0 25px;
+    }
+
+    .back {
+      color: #294766;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .date {
       color: #c4a46b;
       font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 13px;
-    ">ENGLISH ARTICLES</p>
+      margin-top: 45px;
+    }
 
-    <h2 style="
+    h1 {
       font-family: 'Playfair Display', serif;
-      color: #14283f;
-      font-size: 38px;
-      margin: 10px 0 35px;
-    ">Articles & Insights</h2>
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 15px 0 25px;
+    }
 
-    <div id="english-list" style="
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-    "></div>
+    .description {
+      color: #687789;
+      font-size: 18px;
+      line-height: 1.7;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 25px;
+    }
 
+    .content {
+      font-size: 16px;
+      line-height: 1.9;
+      white-space: pre-line;
+      margin-top: 30px;
+    }
+
+    .error {
+      color: #a33;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="./">
+    Looking<span>East</span>.eu
+  </a>
+</header>
+
+<main>
+  <a class="back" href="./">← Back to articles</a>
+
+  <div id="article">
+    <p>Loading article...</p>
   </div>
-</section>
+</main>
 
 <script src="articles.js"></script>
 
 <script>
-  const list = document.getElementById("english-list");
+  const params = new URLSearchParams(window.location.search);
+  const index = Number(params.get("id"));
+  const article = articles[index];
+  const container = document.getElementById("article");
 
-  articles.forEach((article, index) => {
-    const card = document.createElement("article");
+  if (article) {
+    document.title = article.title + " | LookingEast.eu";
 
-    card.style.cssText = `
-      background: white;
-      padding: 30px;
-      border: 1px solid #e7e9ec;
-      border-radius: 5px;
-      display: flex;
-      flex-direction: column;
-      min-height: 240px;
-    `;
+    container.innerHTML = "";
 
     const date = document.createElement("p");
+    date.className = "date";
     date.textContent = article.date;
-    date.style.cssText = `
-      color: #c4a46b;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    `;
 
-    const title = document.createElement("h3");
+    const title = document.createElement("h1");
     title.textContent = article.title;
-    title.style.cssText = `
-      color: #14283f;
-      font-family: 'Playfair Display', serif;
-      font-size: 22px;
-      line-height: 1.4;
-      margin-bottom: 15px;
-    `;
 
     const description = document.createElement("p");
+    description.className = "description";
     description.textContent = article.description;
-    description.style.cssText = `
-      color: #687789;
-      font-size: 14px;
-      margin-bottom: 20px;
-    `;
 
-    const link = document.createElement("a");
-    link.textContent = "Read article →";
-    link.href = "article.html?id=" + index;
-    link.style.cssText = `
-      color: #294766;
-      font-weight: 700;
-      text-decoration: none;
-      margin-top: auto;
-    `;
+    const content = document.createElement("div");
+    content.className = "content";
+    content.textContent = article.text;
 
-    card.append(date, title, description, link);
-    list.appendChild(card);
-  });
+    container.append(date, title, description, content);
+  } else {
+    container.innerHTML =
+      '<p class="error">Article not found.</p>';
+  }
 </script>
+
+</body>
+</html>
