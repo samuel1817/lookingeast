@@ -1,4 +1,4 @@
-```javascript
+
 window.articles = [
   {
     title: "Can recent tax policy changes lead to reduction of investment activity?",
