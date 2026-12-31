@@ -1,61 +1,366 @@
 
-<main class="content">
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <div class="section-heading">
-    <h2>Blogy v slovenčine</h2>
-    <p>Články, komentáre a analýzy publikované v slovenských médiách.</p>
-  </div>
+  <title>Blog & Insights | LookingEast.eu</title>
 
-  <div class="articles-list">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <article class="article-card">
-      <div class="article-meta">FINANČNÉ NOVINY · 30. 6. 2026</div>
-      <h3>Horúčavy a ich vplyv na ekonomiku EÚ</h3>
-      <a href="https://financnenoviny.com/zlacky-horucavy-a-ich-vplyv-na-ekonomiku-eu/" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
+  <style>
+    :root {
+      --navy: #14283f;
+      --blue: #294766;
+      --gold: #c4a46b;
+      --light: #f5f6f7;
+      --white: #ffffff;
+      --text: #344253;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      width: 100%;
+      background: var(--white);
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 22px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 100px 30px 90px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .hero-label {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 68px);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #d3dce5;
+      font-size: 17px;
+    }
+
+    /* CONTENT */
+
+    .content {
+      max-width: 1150px;
+      margin: auto;
+      padding: 85px 30px 100px;
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-heading p {
+      color: #697787;
+      font-size: 15px;
+    }
+
+    /* ARTICLES */
+
+    .articles-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .article-card {
+      padding: 28px;
+      background: var(--light);
+      border-radius: 5px;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .article-card:hover {
+      border-bottom-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .article-meta {
+      color: #a58a5b;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .article-card h3 {
+      color: var(--navy);
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      line-height: 1.4;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .article-card a {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color .2s;
+    }
+
+    .article-card a:hover {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--navy);
+      color: #cbd4de;
+      padding: 30px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 75px 22px;
+      }
+
+      .content {
+        padding: 60px 20px 75px;
+      }
+
+      .articles-list {
+        grid-template-columns: 1fr;
+      }
+
+      .article-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <a class="logo" href="../">
+        Looking<span>East</span>.eu
       </a>
-    </article>
 
-    <article class="article-card">
-      <div class="article-meta">FINANČNÉ NOVINY · 25. 6. 2026</div>
-      <h3>Zmiešaný obraz konkurencieschopnosti Slovenska: Kedy sa dočkáme reforiem?</h3>
-      <a href="https://financnenoviny.com/zlacky-zmiesany-obraz-konkurencieschopnosti-slovenskej-ekonomiky-kedy-sa-dockame-reforiem/" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
-      </a>
-    </article>
+      <ul class="nav-links">
+        <li><a href="../">Home</a></li>
+        <li><a href="../#services">Services</a></li>
+        <li><a href="../#profile">Profile</a></li>
+        <li><a href="https://samuel1817.github.io/lookingeast/blog/">Blog</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <article class="article-card">
-      <div class="article-meta">TREND · 8. 1. 2026</div>
-      <h3>Stredná a východná Európa v roku 2026: Zrýchlenie rastu v čase rizík</h3>
-      <a href="https://www.trend.sk/nazory-a-komentare/stredna-a-vychodna-europa-v-roku-2026-zrychlenie-rastu-v-case-globalnych-rizik" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
-      </a>
-    </article>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">LookingEast.eu</div>
+      <h1>Blog & Insights</h1>
+      <p>
+        Articles, opinions and analyses on economics,
+        business, politics and developments in Central
+        and Eastern Europe.
+      </p>
+    </div>
+  </section>
 
-    <article class="article-card">
-      <div class="article-meta">TREND · 25. 10. 2024</div>
-      <h3>Inkluzívne inštitúcie ako základ prosperity</h3>
-      <a href="https://www.trend.sk/nazory-a-komentare/inkluzivne-institucie-ako-zaklad-prosperity-ich-budovanie-je-nikdy-nekoncia-uloha" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
-      </a>
-    </article>
+  <main class="content">
 
-    <article class="article-card">
-      <div class="article-meta">DENNÍK N · 4. 11. 2019</div>
-      <h3>Cestovný ruch: Kto využije potenciál?</h3>
-      <a href="https://dennikn.sk/1640049/cestovny-ruch-na-slovensku-kto-vyuzije-potencial/" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
-      </a>
-    </article>
+    <div class="section-heading">
+      <h2>Blogy v slovenčine</h2>
+      <p>
+        Články, komentáre a analýzy publikované
+        v slovenských médiách.
+      </p>
+    </div>
 
-    <article class="article-card">
-      <div class="article-meta">TÝŽDEŇ · 24. 8. 2018</div>
-      <h3>Mierne spomalenie a rituálna obeta Grécka</h3>
-      <a href="https://www.tyzden.sk/ekonomika/50107/mierne-spomalenie-a-ritualna-obeta-grecka/?ref=kat" target="_blank" rel="noopener noreferrer">
-        Otvoriť pôvodný článok →
-      </a>
-    </article>
+    <div class="articles-list">
 
-  </div>
+      <article class="article-card">
+        <div class="article-meta">
+          Finančné noviny · 30. 6. 2026
+        </div>
+        <h3>Horúčavy a ich vplyv na ekonomiku EÚ</h3>
+        <a href="https://financnenoviny.com/zlacky-horucavy-a-ich-vplyv-na-ekonomiku-eu/"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
 
-</main>
+      <article class="article-card">
+        <div class="article-meta">
+          Finančné noviny · 25. 6. 2026
+        </div>
+        <h3>Zmiešaný obraz konkurencieschopnosti Slovenska: Kedy sa dočkáme reforiem?</h3>
+        <a href="https://financnenoviny.com/zlacky-zmiesany-obraz-konkurencieschopnosti-slovenskej-ekonomiky-kedy-sa-dockame-reforiem/"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          Trend · 8. 1. 2026
+        </div>
+        <h3>Stredná a východná Európa v roku 2026: Zrýchlenie rastu v čase rizík</h3>
+        <a href="https://www.trend.sk/nazory-a-komentare/stredna-vychodna-europa-v-roku-2026-zrychlenie-rastu-v-case-globalnych-rizik"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          Trend · 25. 10. 2024
+        </div>
+        <h3>Inkluzívne inštitúcie ako základ prosperity</h3>
+        <a href="https://www.trend.sk/nazory-a-komentare/inkluzivne-institucie-ako-zaklad-prosperity-ich-budovanie-je-nikdy-nekoncia-uloha"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          Denník N · 4. 11. 2019
+        </div>
+        <h3>Cestovný ruch: Kto využije potenciál?</h3>
+        <a href="https://dennikn.sk/1640049/cestovny-ruch-na-slovensku-kto-vyuzije-potencial/"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          Týždeň · 24. 8. 2018
+        </div>
+        <h3>Mierne spomalenie a rituálna obeta Grécka</h3>
+        <a href="https://www.tyzden.sk/ekonomika/50107/mierne-spomalenie-a-ritualna-obeta-grecka/?ref=kat"
+           target="_blank" rel="noopener noreferrer">
+          Otvoriť pôvodný článok →
+        </a>
+      </article>
+
+    </div>
+
+  </main>
+
+  <footer>
+    © 2026 <span>LookingEast.eu</span> · All rights reserved.
+  </footer>
+
+</body>
+</html>
