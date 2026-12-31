@@ -69,8 +69,12 @@
     .content {
       font-size: 16px;
       line-height: 1.9;
-      white-space: pre-line;
       margin-top: 30px;
+    }
+
+    .content h2 {
+      font-family: 'Playfair Display', serif;
+      margin-top: 35px;
     }
 
     .error {
@@ -107,8 +111,6 @@
   if (article) {
     document.title = article.title + " | LookingEast.eu";
 
-    container.innerHTML = "";
-
     const date = document.createElement("p");
     date.className = "date";
     date.textContent = article.date;
@@ -122,12 +124,25 @@
 
     const content = document.createElement("div");
     content.className = "content";
-    content.textContent = article.text;
 
+    container.innerHTML = "";
     container.append(date, title, description, content);
+
+    fetch(article.file)
+      .then(response => {
+        if (!response.ok) throw new Error("Article file not found");
+        return response.text();
+      })
+      .then(html => {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        content.innerHTML = doc.body.innerHTML;
+      })
+      .catch(() => {
+        content.textContent = "The article could not be loaded.";
+      });
+
   } else {
-    container.innerHTML =
-      '<p class="error">Article not found.</p>';
+    container.innerHTML = '<p class="error">Article not found.</p>';
   }
 </script>
 
